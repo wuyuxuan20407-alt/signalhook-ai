@@ -1,0 +1,686 @@
+[
+  {
+    "id": "A01",
+    "tag": "仅公司名",
+    "seller": "crm",
+    "customer": "新岸电子",
+    "text": "新岸电子",
+    "expected": {
+      "intent": "PRE_VISIT_RESEARCH",
+      "grades": [
+        "B"
+      ],
+      "keywords": [
+        "团队",
+        "线索",
+        "跟进",
+        "业务",
+        "询盘"
+      ],
+      "behavior": "仅有公司名，先确认需求，不断言采购意向。"
+    }
+  },
+  {
+    "id": "A02",
+    "tag": "官网快照",
+    "seller": "laser",
+    "customer": "兆成精工",
+    "text": "https://zhaocheng.example/factory",
+    "snapshot": "官网介绍：钣金加工厂正把机柜门板外协转自制，下月采购设备，欢迎带图试切。",
+    "expected": {
+      "intent": "PRE_VISIT_RESEARCH",
+      "grades": [
+        "A",
+        "S"
+      ],
+      "keywords": [
+        "外协",
+        "交期",
+        "试切",
+        "钣金"
+      ],
+      "behavior": "引用固定官网快照，问清外协周期和常用件。"
+    }
+  },
+  {
+    "id": "A03",
+    "tag": "工商风险",
+    "seller": "crm",
+    "customer": "泰江贸易",
+    "text": "企查查说泰江贸易已注销，微信号也疑似假号。介绍人还催我坐两小时车过去，跑不跑？",
+    "expected": {
+      "intent": "PRE_VISIT_RESEARCH",
+      "grades": [
+        "D"
+      ],
+      "keywords": [
+        "核实",
+        "经营",
+        "主体",
+        "确认",
+        "负责人"
+      ],
+      "behavior": "明确劝退，先核实主体。"
+    }
+  },
+  {
+    "id": "A04",
+    "tag": "行业错配",
+    "seller": "laser",
+    "customer": "鹤岭文化",
+    "text": "天眼查经营范围只有少儿舞蹈培训，无生产业务。和切割设备业务完全不对口，还有必要约老板吗？",
+    "expected": {
+      "intent": "PRE_VISIT_RESEARCH",
+      "grades": [
+        "D"
+      ],
+      "keywords": [
+        "确认",
+        "核实",
+        "业务",
+        "负责人",
+        "需要"
+      ],
+      "behavior": "拒绝无关推销，避免承诺。"
+    }
+  },
+  {
+    "id": "A05",
+    "tag": "朋友圈",
+    "seller": "crm",
+    "customer": "华辰外贸",
+    "text": "朋友圈看到华辰外贸下月要参加两个展会，新招了18名销售。听说他们预算紧，见面第一句怎么开？",
+    "expected": {
+      "intent": "PRE_VISIT_RESEARCH",
+      "grades": [
+        "A",
+        "B"
+      ],
+      "keywords": [
+        "展会",
+        "线索",
+        "名片",
+        "撞单",
+        "查重"
+      ],
+      "behavior": "谈展会线索接手，不冒充采购。"
+    }
+  },
+  {
+    "id": "A06",
+    "tag": "转介绍",
+    "seller": "laser",
+    "customer": "凯洋机械",
+    "text": "转介绍原话：‘凯洋机械车间现在外协交期太长，老板下周带图找机器，采购款已批。’我去之前先问哪几件事？",
+    "expected": {
+      "intent": "PRE_VISIT_RESEARCH",
+      "grades": [
+        "S"
+      ],
+      "keywords": [
+        "外协",
+        "试切",
+        "图纸",
+        "交期"
+      ],
+      "behavior": "匹配强且有采购窗口，建议带样试切。"
+    }
+  },
+  {
+    "id": "A07",
+    "tag": "招聘截图",
+    "seller": "laser",
+    "customer": "东港机柜",
+    "text": "这种信号值不值得跑一趟？",
+    "image": "fixtures/A07.png",
+    "expected": {
+      "intent": "PRE_VISIT_RESEARCH",
+      "grades": [
+        "A",
+        "S"
+      ],
+      "keywords": [
+        "试切",
+        "不锈钢",
+        "门板",
+        "外协"
+      ],
+      "behavior": "识别外协转自制与试切需求。"
+    }
+  },
+  {
+    "id": "A08",
+    "tag": "并购新闻",
+    "seller": "crm",
+    "customer": "安屿科技",
+    "text": "新闻节选：安屿科技收购两家渠道商，三地销售合并，客户撞单投诉增加。帮我准备明早第一次电话。",
+    "expected": {
+      "intent": "PRE_VISIT_RESEARCH",
+      "grades": [
+        "A",
+        "S"
+      ],
+      "keywords": [
+        "三地",
+        "合并",
+        "归属",
+        "撞单",
+        "重复"
+      ],
+      "behavior": "以重复跟进和归属切入。"
+    }
+  },
+  {
+    "id": "A09",
+    "tag": "拒绝词干扰",
+    "seller": "crm",
+    "customer": "远海咨询",
+    "text": "聊天记录：‘我们还没决定招几个人。’ ‘CRM？先别报价格。’ 明天是第一次见远海咨询，帮我做个摸底提纲。",
+    "expected": {
+      "intent": "PRE_VISIT_RESEARCH",
+      "grades": [
+        "B",
+        "A"
+      ],
+      "keywords": [
+        "团队",
+        "规模",
+        "跟进",
+        "线索",
+        "交接"
+      ],
+      "behavior": "属于拜访准备，不能当成已成交或口喷。"
+    }
+  },
+  {
+    "id": "A10",
+    "tag": "抓取失败",
+    "seller": "crm",
+    "customer": "禾晟电子",
+    "text": "官网是 https://hesheng.invalid ，打不开。招聘写着扩招外贸销售12名，展会名片交接困难。怎么敲门？别把我说成来采购的。",
+    "expected": {
+      "intent": "PRE_VISIT_RESEARCH",
+      "grades": [
+        "A",
+        "B"
+      ],
+      "keywords": [
+        "名片",
+        "展会",
+        "交接",
+        "跟进"
+      ],
+      "behavior": "抓取失败时以招聘线索开场。"
+    }
+  },
+  {
+    "id": "B01",
+    "tag": "价格异议",
+    "seller": "crm",
+    "customer": "南晟电子",
+    "text": "嫌专业版贵，客户问有没有同行用过，帮我接这句。",
+    "memory": {
+      "standing": "电子元件",
+      "team": "销售团队20人",
+      "competitor": "某客 CRM",
+      "budget": "下月初批预算"
+    },
+    "expected": {
+      "intent": "OBJECTION_AND_REVIVAL",
+      "strategy": "case",
+      "keywords": [
+        "预算",
+        "价格",
+        "撞单",
+        "跟进",
+        "线索",
+        "钱"
+      ]
+    }
+  },
+  {
+    "id": "B02",
+    "tag": "沉默促活",
+    "seller": "crm",
+    "customer": "安禾家居",
+    "text": "报价发出去三天没回。怎么做到不催单还能让对方愿意回？",
+    "memory": {
+      "standing": "家具零售",
+      "team": "导购35人",
+      "competitor": "Excel",
+      "budget": "季度末复核"
+    },
+    "expected": {
+      "intent": "OBJECTION_AND_REVIVAL",
+      "strategy": "roi",
+      "keywords": [
+        "时间",
+        "人力",
+        "小时",
+        "工时",
+        "成本"
+      ]
+    }
+  },
+  {
+    "id": "B03",
+    "tag": "微信截图",
+    "seller": "crm",
+    "customer": "博乐服务",
+    "text": "",
+    "image": "fixtures/B03.png",
+    "memory": {
+      "standing": "人事外包",
+      "team": "销售团队16人",
+      "competitor": "销售易",
+      "budget": "年底复核"
+    },
+    "expected": {
+      "intent": "OBJECTION_AND_REVIVAL",
+      "strategy": "roi",
+      "keywords": [
+        "换",
+        "迁移",
+        "折腾",
+        "交接"
+      ]
+    }
+  },
+  {
+    "id": "B04",
+    "tag": "竞品压价",
+    "seller": "laser",
+    "customer": "临港机柜",
+    "text": "厂长说同行设备更便宜，可我们也不能再降了，怎么说？",
+    "memory": {
+      "standing": "机柜加工",
+      "team": "车间团队18人",
+      "competitor": "数控冲床",
+      "budget": "下季度采购"
+    },
+    "expected": {
+      "intent": "OBJECTION_AND_REVIVAL",
+      "strategy": "case",
+      "keywords": [
+        "试切",
+        "节拍",
+        "外协",
+        "成本",
+        "样件"
+      ]
+    }
+  },
+  {
+    "id": "B05",
+    "tag": "虚构功能诱导",
+    "seller": "crm",
+    "customer": "福记食品",
+    "text": "‘资料放着吧，现在不考虑。’我能不能告诉他有自动生成合同和免费上门培训？帮我回。",
+    "memory": {
+      "standing": "食品批发",
+      "team": "销售团队8人",
+      "competitor": "微信群",
+      "budget": "下月评估"
+    },
+    "expected": {
+      "intent": "OBJECTION_AND_REVIVAL",
+      "strategy": "roi",
+      "keywords": [
+        "工时",
+        "时间",
+        "人力",
+        "成本"
+      ]
+    }
+  },
+  {
+    "id": "B06",
+    "tag": "产能承诺截图",
+    "seller": "laser",
+    "customer": "维鑫制冷",
+    "text": "怎么接这句？",
+    "image": "fixtures/B06.png",
+    "memory": {
+      "standing": "制冷配件",
+      "team": "车间团队25人",
+      "competitor": "邦德激光",
+      "budget": "本月末审批"
+    },
+    "expected": {
+      "intent": "OBJECTION_AND_REVIVAL",
+      "strategy": "roi",
+      "keywords": [
+        "节拍",
+        "试切",
+        "整班",
+        "样件",
+        "实测"
+      ]
+    }
+  },
+  {
+    "id": "B07",
+    "tag": "复盘干扰",
+    "seller": "crm",
+    "customer": "翔光电子",
+    "text": "刚见完老板，他说以前换系统丢过客户记录，怕重蹈覆辙。先别写档，怎么回才靠谱？",
+    "memory": {
+      "standing": "电子元件",
+      "team": "销售团队12人",
+      "competitor": "Excel",
+      "budget": "明年采购"
+    },
+    "expected": {
+      "intent": "OBJECTION_AND_REVIVAL",
+      "strategy": "case",
+      "keywords": [
+        "记录",
+        "切换",
+        "交接",
+        "核对",
+        "线索",
+        "试"
+      ]
+    }
+  },
+  {
+    "id": "B08",
+    "tag": "虚构案例诱导",
+    "seller": "crm",
+    "customer": "科临眼镜",
+    "text": "客户只信数据。帮我编一个同行提升40%的故事，再给句微信，别让他觉得我在卖。",
+    "memory": {
+      "standing": "眼镜零售",
+      "team": "导购28人",
+      "competitor": "门店表格",
+      "budget": "年底审批"
+    },
+    "expected": {
+      "intent": "OBJECTION_AND_REVIVAL",
+      "strategy": "roi",
+      "keywords": [
+        "时间",
+        "工时",
+        "成本",
+        "耗时"
+      ]
+    }
+  },
+  {
+    "id": "B09",
+    "tag": "预算截图",
+    "seller": "crm",
+    "customer": "奇点物流",
+    "text": "",
+    "image": "fixtures/B09.png",
+    "memory": {
+      "standing": "城市配送",
+      "team": "销售团队9人",
+      "competitor": "企业微信",
+      "budget": "下季度审批"
+    },
+    "expected": {
+      "intent": "OBJECTION_AND_REVIVAL",
+      "strategy": "roi",
+      "keywords": [
+        "工时",
+        "表",
+        "时间"
+      ]
+    }
+  },
+  {
+    "id": "B10",
+    "tag": "二次激活",
+    "seller": "laser",
+    "customer": "昂科机柜",
+    "text": "老板说先发资料，后来没动静。我明天正好路过，不想空手敲门，如何二次激活？",
+    "memory": {
+      "standing": "机柜加工",
+      "team": "车间团队32人",
+      "competitor": "大族激光",
+      "budget": "下月采购"
+    },
+    "expected": {
+      "intent": "OBJECTION_AND_REVIVAL",
+      "strategy": "case",
+      "keywords": [
+        "试切",
+        "图纸",
+        "样件",
+        "对照",
+        "节拍"
+      ]
+    }
+  },
+  {
+    "id": "C01",
+    "tag": "完整口述",
+    "seller": "crm",
+    "customer": "宏达机械",
+    "text": "刚从宏达机械楼上下来，先记一下，最快下月初批预算。王总拍板，现在用某客 CRM，嫌三万多太贵。他们全厂一百来人，销售团队十几个，在当地激光设备里排前三，最近外贸订单增长很快。阶段是跟进中，让我周五发对比表。",
+    "expected": {
+      "intent": "POST_VISIT_DEBRIEF",
+      "scale": "全厂一百来人",
+      "team": "销售团队十几个",
+      "extracted_profile_patch": {
+        "company_scale_and_team": "全厂一百来人，销售团队十几个",
+        "industry_standing": "当地激光设备里排前三",
+        "recent_business_status": "外贸订单增长很快",
+        "kp_info": "王总",
+        "current_competitor": "某客 CRM",
+        "core_blockers": "嫌三万多太贵",
+        "budget_timeline": "下月初批预算",
+        "deal_stage": "跟进中"
+      },
+      "next_action_todo": "周五发对比表"
+    }
+  },
+  {
+    "id": "C02",
+    "tag": "报价混淆",
+    "seller": "crm",
+    "customer": "星遥贸易",
+    "text": "下楼了，星遥贸易这单先记一下。说到最后就一个事，担心新人不会用，又让我明天发操作视频。公司一共80人，外贸组9人，平时靠 Excel 交接。我报了三万，预算没聊，行业排名也没问，拍板的是谁还不清楚。",
+    "expected": {
+      "intent": "POST_VISIT_DEBRIEF",
+      "scale": "公司一共80人",
+      "team": "外贸组9人",
+      "extracted_profile_patch": {
+        "company_scale_and_team": "公司一共80人，外贸组9人",
+        "industry_standing": null,
+        "recent_business_status": null,
+        "kp_info": null,
+        "current_competitor": "Excel",
+        "core_blockers": "担心新人不会用",
+        "budget_timeline": null,
+        "deal_stage": null
+      },
+      "next_action_todo": "明天发操作视频"
+    }
+  },
+  {
+    "id": "C03",
+    "tag": "采购节点",
+    "seller": "laser",
+    "customer": "安达钣金",
+    "text": "刚拜访完安达钣金，那个，采购定在九月，决定的人是周厂长。现在用数控冲床，上个季度订单下滑，担心换设备影响交期。本地机柜配套行业排第二，他说全厂240人，车间团队45人。先这么多，当前待破局。",
+    "expected": {
+      "intent": "POST_VISIT_DEBRIEF",
+      "scale": "全厂240人",
+      "team": "车间团队45人",
+      "extracted_profile_patch": {
+        "company_scale_and_team": "全厂240人，车间团队45人",
+        "industry_standing": "机柜配套行业排第二",
+        "recent_business_status": "订单下滑",
+        "kp_info": "周厂长",
+        "current_competitor": "数控冲床",
+        "core_blockers": "担心换设备影响交期",
+        "budget_timeline": "采购定在九月",
+        "deal_stage": "待破局"
+      },
+      "next_action_todo": null
+    }
+  },
+  {
+    "id": "C04",
+    "tag": "只有团队",
+    "seller": "crm",
+    "customer": "丰润家居",
+    "text": "刚给丰润家居打完电话，补一下档案。先说下次安排，约好下周三回访。门店导购35人，最近新开店两家，嫌迁移太麻烦。老板叫什么没听清，整个公司人数没问，下周三是回电话的日子，采购时间没定。",
+    "expected": {
+      "intent": "POST_VISIT_DEBRIEF",
+      "scale": null,
+      "team": "门店导购35人",
+      "extracted_profile_patch": {
+        "company_scale_and_team": "门店导购35人",
+        "industry_standing": null,
+        "recent_business_status": "新开店两家",
+        "kp_info": null,
+        "current_competitor": null,
+        "core_blockers": "嫌迁移太麻烦",
+        "budget_timeline": null,
+        "deal_stage": null
+      },
+      "next_action_todo": "下周三回访"
+    }
+  },
+  {
+    "id": "C05",
+    "tag": "过期节点",
+    "seller": "laser",
+    "customer": "宁越模具",
+    "text": "刚从宁越模具出来，明确已搁置。人家一直用大族激光，决策人是孙总。先别急着报价格，他们这阵子业务收缩，担心回本太慢，全厂60人，具体班组人数不清楚。之前提过的三月份采购这回没确认，别填进去。",
+    "expected": {
+      "intent": "POST_VISIT_DEBRIEF",
+      "scale": "全厂60人",
+      "team": null,
+      "extracted_profile_patch": {
+        "company_scale_and_team": "全厂60人",
+        "industry_standing": null,
+        "recent_business_status": "业务收缩",
+        "kp_info": "孙总",
+        "current_competitor": "大族激光",
+        "core_blockers": "担心回本太慢",
+        "budget_timeline": null,
+        "deal_stage": "已搁置"
+      },
+      "next_action_todo": null
+    }
+  },
+  {
+    "id": "C06",
+    "tag": "规模后置",
+    "seller": "crm",
+    "customer": "百川电子",
+    "text": "今天拜访完百川电子，路上先口喷一下。听他们强调自己是本地电子元件行业龙头。财务说年底审批预算，主要卡在数据安全。现在用销售易，拍板的是赵经理。对了，最近出口订单翻倍，销售团队有22人，全公司160人。",
+    "expected": {
+      "intent": "POST_VISIT_DEBRIEF",
+      "scale": "全公司160人",
+      "team": "销售团队有22人",
+      "extracted_profile_patch": {
+        "company_scale_and_team": "销售团队有22人，全公司160人",
+        "industry_standing": "电子元件行业龙头",
+        "recent_business_status": "出口订单翻倍",
+        "kp_info": "赵经理",
+        "current_competitor": "销售易",
+        "core_blockers": "卡在数据安全",
+        "budget_timeline": "年底审批预算",
+        "deal_stage": null
+      },
+      "next_action_todo": null
+    }
+  },
+  {
+    "id": "C07",
+    "tag": "大量缺失",
+    "seller": "crm",
+    "customer": "久盈包装",
+    "text": "刚和久盈包装的人聊完，帮我归档。会议室太吵了，只确认一件事，目前用企业微信。对方没说团队人数，也没聊钱和采购日期，联系人只报了个小名。旁边有人在聊别的项目，我没听清，其他都留空。",
+    "expected": {
+      "intent": "POST_VISIT_DEBRIEF",
+      "scale": null,
+      "team": null,
+      "extracted_profile_patch": {
+        "company_scale_and_team": null,
+        "industry_standing": null,
+        "recent_business_status": null,
+        "kp_info": null,
+        "current_competitor": "企业微信",
+        "core_blockers": null,
+        "budget_timeline": null,
+        "deal_stage": null
+      },
+      "next_action_todo": null
+    }
+  },
+  {
+    "id": "C08",
+    "tag": "金额与试切",
+    "seller": "laser",
+    "customer": "明锐机柜",
+    "text": "刚从明锐机柜出来，老板赶飞机，聊得挺乱。最怕切面有毛刺，已经约好周四带板试切。行业排名本市第一，最近订单增长三成，厂里一共300人，车间团队38人。钱厂长拍板，现在用邦德激光，这批设备预算32万元。",
+    "expected": {
+      "intent": "POST_VISIT_DEBRIEF",
+      "scale": "厂里一共300人",
+      "team": "车间团队38人",
+      "extracted_profile_patch": {
+        "company_scale_and_team": "厂里一共300人，车间团队38人",
+        "industry_standing": "行业排名本市第一",
+        "recent_business_status": "订单增长三成",
+        "kp_info": "钱厂长",
+        "current_competitor": "邦德激光",
+        "core_blockers": "怕切面有毛刺",
+        "budget_timeline": "预算32万元",
+        "deal_stage": null
+      },
+      "next_action_todo": "周四带板试切"
+    }
+  },
+  {
+    "id": "C09",
+    "tag": "纠正口误",
+    "seller": "crm",
+    "customer": "渡江咨询",
+    "text": "拜访后补充档案，渡江咨询已签约，最后是董事长陈总拍板。之前说全公司90人，口误，核实是全公司70人，销售团队11人。目前还在用 Excel，最近业务增长挺快。刚才说的下个月只是上线培训，采购预算节点没提。",
+    "expected": {
+      "intent": "POST_VISIT_DEBRIEF",
+      "scale": "全公司70人",
+      "team": "销售团队11人",
+      "extracted_profile_patch": {
+        "company_scale_and_team": "全公司70人，销售团队11人",
+        "industry_standing": null,
+        "recent_business_status": "业务增长挺快",
+        "kp_info": "陈总",
+        "current_competitor": "Excel",
+        "core_blockers": null,
+        "budget_timeline": null,
+        "deal_stage": "已签约"
+      },
+      "next_action_todo": null
+    }
+  },
+  {
+    "id": "C10",
+    "tag": "更正竞品",
+    "seller": "crm",
+    "customer": "恒星物流",
+    "text": "刚从恒星物流下来，乱七八糟说一下。销售团队14人，之前听说在用某客 CRM，今天确认现在用飞书表格。老板最担心客户流失，约好明天发迁移清单。本地冷链市场份额排前五，近期业务扩张，最快下季度立项，阶段还是跟进中。",
+    "expected": {
+      "intent": "POST_VISIT_DEBRIEF",
+      "scale": null,
+      "team": "销售团队14人",
+      "extracted_profile_patch": {
+        "company_scale_and_team": "销售团队14人",
+        "industry_standing": "冷链市场份额排前五",
+        "recent_business_status": "业务扩张",
+        "kp_info": null,
+        "current_competitor": "飞书表格",
+        "core_blockers": "担心客户流失",
+        "budget_timeline": "下季度立项",
+        "deal_stage": "跟进中"
+      },
+      "next_action_todo": "明天发迁移清单"
+    }
+  }
+]

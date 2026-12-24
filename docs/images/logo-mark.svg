@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="SignalHook AI">
+  <defs>
+    <linearGradient id="ic-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16213A"/><stop offset="1" stop-color="#070B14"/>
+    </linearGradient>
+    <linearGradient id="ic-bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE6F7"/>
+    </linearGradient>
+    <linearGradient id="ic-acc" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#1D4ED8"/><stop offset="1" stop-color="#60A5FA"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="17" fill="url(#ic-bg)" stroke="rgba(96,165,250,0.35)" stroke-width="1.2"/>
+  <path fill="url(#ic-bar)" d="M29 11h22l-5.5 9H23.5z"/>
+  <path fill="url(#ic-bar)" d="M20.5 24.5h24l-5.5 9H15z"/>
+  <path fill="url(#ic-acc)" d="M12.5 38h38.5l-5.5 9H7z"/>
+  <path fill="#93C5FD" d="M46.2 38h4.8l-5.5 9h-4.8z" opacity="0.95"/>
+</svg>
